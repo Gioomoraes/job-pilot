@@ -13,6 +13,7 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 - **Estruturação Semântica do Currículo com IA:** Mapeia e organiza em JSON todas as competências técnicas, histórico de experiências, formação acadêmica, certificações, idiomas e links do candidato.
 - **Motor de Compatibilidade (Match & Gaps):** Cruzamento determinístico entre as exigências da vaga e o perfil do candidato, calculando o percentual de aderência e apontando exatamente quais requisitos faltam para a vaga.
 - **Recomendações de Estudo (RAG):** Busca semântica em banco vetorial (`ChromaDB`) com embeddings do Gemini para recuperar guias de estudo e documentações oficiais referentes aos gaps identificados.
+- **Agente Planejador (Pipeline Completo):** Endpoint unificado (`/api/v1/agent/plan`) onde o agente em **Gemini (Function Calling)** consulta o RAG sob demanda e gera um plano de preparação personalizado a partir da vaga e do currículo em PDF.
 
 ---
 
@@ -88,10 +89,10 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 job-pilot/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/      # Endpoints da API (vagas, currículos, match, recomendações)
+│   │   ├── api/routes/      # Endpoints da API (vagas, currículos, match, recomendações, agente)
 │   │   ├── core/            # Configurações e variáveis de ambiente
 │   │   ├── models/          # Esquemas de validação Pydantic
-│   │   ├── services/        # Serviços (Gemini, PDF, matching, RAG)
+│   │   ├── services/        # Serviços (Gemini, PDF, matching, RAG, agente)
 │   │   └── main.py          # Ponto de entrada do FastAPI
 │   ├── .env.example
 │   └── requirements.txt
