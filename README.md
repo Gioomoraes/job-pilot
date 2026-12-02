@@ -12,6 +12,7 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 - **Processamento de Currículos em PDF:** Realiza o upload e extração de texto de arquivos PDF de currículos preservando as seções originais.
 - **Estruturação Semântica do Currículo com IA:** Mapeia e organiza em JSON todas as competências técnicas, histórico de experiências, formação acadêmica, certificações, idiomas e links do candidato.
 - **Motor de Compatibilidade (Match & Gaps):** Cruzamento determinístico entre as exigências da vaga e o perfil do candidato, calculando o percentual de aderência e apontando exatamente quais requisitos faltam para a vaga.
+- **Recomendações de Estudo (RAG):** Busca semântica em banco vetorial (`ChromaDB`) com embeddings do Gemini para recuperar guias de estudo e documentações oficiais referentes aos gaps identificados.
 
 ---
 
@@ -31,7 +32,7 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 - **Modelos de Linguagem (LLM):** [Google Gemini API](https://ai.google.dev/) via SDK oficial `google-genai` (modelo `gemini-3.5-flash`)
 - **Validação de Dados:** [Pydantic](https://docs.pydantic.dev/) e `pydantic-settings`
 - **Manipulação de Documentos:** `pypdf` e `python-multipart`
-- **Banco Vetorial (Planejado para RAG):** `chromadb`
+- **Banco Vetorial & RAG:** `chromadb` integrado com embeddings do Google Gemini (`gemini-embedding-001`)
 
 ---
 
@@ -87,10 +88,10 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 job-pilot/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/      # Endpoints da API (vagas, currículos, match)
+│   │   ├── api/routes/      # Endpoints da API (vagas, currículos, match, recomendações)
 │   │   ├── core/            # Configurações e variáveis de ambiente
 │   │   ├── models/          # Esquemas de validação Pydantic
-│   │   ├── services/        # Serviços (Gemini, extração de PDF, matching)
+│   │   ├── services/        # Serviços (Gemini, PDF, matching, RAG)
 │   │   └── main.py          # Ponto de entrada do FastAPI
 │   ├── .env.example
 │   └── requirements.txt
