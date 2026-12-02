@@ -49,7 +49,10 @@ TEXTO DO CURRÍCULO:
 """
 
 
-def _get_gemini_client() -> genai.Client:
+_MODEL_CANDIDATES = ("gemini-3.5-flash", "gemini-3.5-flash-lite")
+
+
+def get_gemini_client() -> genai.Client:
     settings = get_settings()
     if not settings.gemini_api_key:
         raise ValueError(
@@ -59,14 +62,41 @@ def _get_gemini_client() -> genai.Client:
     return genai.Client(api_key=settings.gemini_api_key.get_secret_value())
 
 
+def generate_content_with_fallback(
+    client: genai.Client,
+    contents: object,
+    config: types.GenerateContentConfig,
+) -> types.GenerateContentResponse:
+    """
+    Executa generate_content com fallback automático entre modelos Flash
+    caso ocorra indisponibilidade temporária (503 UNAVAILABLE).
+    """
+    last_error: Exception | None = None
+    for model_name in _MODEL_CANDIDATES:
+        try:
+            return client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=config,
+            )
+        except Exception as exc:
+            error_text = str(exc)
+            if "503" in error_text or "UNAVAILABLE" in error_text:
+                last_error = exc
+                continue
+            raise
+
+    raise last_error  # type: ignore[misc]
+
+
 def analyze_job_description(descricao: str) -> JobAnalysis:
     """
     Envia a descrição da vaga ao Gemini e retorna a análise estruturada.
     """
-    client = _get_gemini_client()
+    client = get_gemini_client()
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
+    response = generate_content_with_fallback(
+        client=client,
         contents=_EXTRACTION_PROMPT.format(descricao=descricao),
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -81,10 +111,10 @@ def analyze_resume_text(texto_curriculo: str) -> ResumeAnalysis:
     """
     Envia o texto bruto do currículo ao Gemini e retorna a estrutura padronizada em JSON.
     """
-    client = _get_gemini_client()
+    client = get_gemini_client()
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
+    response = generate_content_with_fallback(
+        client=client,
         contents=_RESUME_EXTRACTION_PROMPT.format(texto=texto_curriculo),
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
