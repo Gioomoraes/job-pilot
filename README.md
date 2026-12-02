@@ -34,6 +34,7 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 - **Validação de Dados:** [Pydantic](https://docs.pydantic.dev/) e `pydantic-settings`
 - **Manipulação de Documentos:** `pypdf` e `python-multipart`
 - **Banco Vetorial & RAG:** `chromadb` integrado com embeddings do Google Gemini (`gemini-embedding-001`)
+- **Frontend:** [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) e [Vite](https://vite.dev/)
 
 ---
 
@@ -41,6 +42,7 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
 
 ### Pré-requisitos
 - Python 3.13+ instalado
+- Node.js 18+ e npm (para o frontend)
 - Git
 - Chave de API do Google Gemini ([obter gratuitamente no Google AI Studio](https://aistudio.google.com/))
 
@@ -73,13 +75,19 @@ O objetivo do projeto é ajudar profissionais a compreenderem os requisitos reai
    GEMINI_API_KEY=sua_chave_do_gemini_aqui
    ```
 
-5. **Inicie o servidor de desenvolvimento:**
+5. **Inicie o servidor backend:**
    ```bash
    uvicorn app.main:app --reload
    ```
+   A documentação interativa da API (Swagger UI) ficará disponível em [http://localhost:8000/docs](http://localhost:8000/docs).
 
-6. **Acesse a documentação interativa:**
-   Abra o navegador em: [http://localhost:8000/docs](http://localhost:8000/docs)
+6. **Em outro terminal, inicie o frontend (React + Vite):**
+   ```bash
+   cd ../frontend
+   npm install
+   npm run dev
+   ```
+   Acesse a interface visual no navegador em: [http://localhost:5173](http://localhost:5173)
 
 ---
 
@@ -96,6 +104,7 @@ job-pilot/
 │   │   └── main.py          # Ponto de entrada do FastAPI
 │   ├── .env.example
 │   └── requirements.txt
+├── frontend/                # Interface web em React + TypeScript + Vite
 ├── docs/                    # Documentação detalhada e contratos
 │   ├── contrato-da-api.md
 │   └── escopo.md
